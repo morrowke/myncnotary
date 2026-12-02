@@ -19,6 +19,7 @@ window.BOOKING = {
     var FALLBACK_EMAIL = 'info@myncnotary.com';
 
     var form = document.getElementById('notifyForm');
+    if (!form) { return; }
     var statusEl = document.getElementById('nStatus');
     var submitBtn = document.getElementById('nSubmit');
     var nName = document.getElementById('nName');
@@ -90,6 +91,7 @@ window.BOOKING = {
 
     var ENDPOINT = 'https://formspree.io/f/mnppykod';
     var FEE = 10;
+    var MILEAGE_RATE = '$0.76/mile (roundtrip)';
     var $ = function (id) { return document.getElementById(id); };
     var dateEl = $('bDate'), timeEl = $('bTime'), statusEl = $('bStatus'), submitBtn = $('bSubmit');
     var mobileBox = $('bMobile'), est = $('bEst');
@@ -145,13 +147,11 @@ window.BOOKING = {
         var s = Math.max(1, Math.floor(parseFloat($('bSigs').value)) || 1);
         var html = 'Estimated notarization fee (due at signing): <strong>' + money(s * FEE) + '</strong>';
         if (isMobile()) {
-            var c = $('bCounty').value;
-            if (c === 'Gaston') {
-                html += '<br>Estimated travel fee (due in advance to confirm): <strong>$25.00</strong> (Gaston County flat rate)';
-            } else if (c === 'Other') {
-                html += '<br>Estimated travel fee (due in advance to confirm): <strong>$45.00</strong> (Extended NC travel flat rate)';
-            } else if (c === 'Specialty') {
+            var visitType = $('bVisitType') ? $('bVisitType').value : 'Standard';
+            if (visitType === 'Specialty') {
                 html += '<br>Estimated specialty visit (due in advance to confirm): <strong>Starting at $125.00</strong> (Includes travel &amp; standard execution)';
+            } else {
+                html += '<br>Travel fee (due in advance to confirm): <strong>' + MILEAGE_RATE + '</strong> (Calculated from Mount Holly and confirmed in writing)';
             }
         }
         est.innerHTML = html;
@@ -163,7 +163,7 @@ window.BOOKING = {
     dateEl.addEventListener('input', fillTimes);
     dateEl.addEventListener('change', fillTimes);
     $('bSigs').addEventListener('input', updateEst);
-    if ($('bCounty')) { $('bCounty').addEventListener('change', updateEst); }
+    if ($('bVisitType')) { $('bVisitType').addEventListener('change', updateEst); }
     fillTimes();
     syncService();
 
@@ -197,11 +197,11 @@ window.BOOKING = {
         if (problem) { return fail(dateEl, problem); }
         if (!time) { return fail(timeEl, 'Please choose a start time.'); }
 
-        var address = '', city = '', county = 'Gaston';
+        var address = '', city = '', visitType = 'Standard';
         if (mobile) {
             address = $('bAddress').value.trim();
             city = $('bCity').value.trim();
-            county = $('bCounty').value;
+            visitType = $('bVisitType') ? $('bVisitType').value : 'Standard';
             if (!address) { return fail($('bAddress'), 'Please enter the signing address.'); }
             if (!city) { return fail($('bCity'), 'Please enter the city.'); }
             if (!$('bNC').checked) { return fail(null, 'Mobile appointments are only available for signings located in North Carolina. Please check the box to confirm.'); }
@@ -222,12 +222,11 @@ window.BOOKING = {
         data.append('requested_time', timeText);
         data.append('estimated_notarization_fee', money(sigs * FEE));
         if (mobile) {
-            var travelFeeStr = '$25.00 (Gaston County)';
-            if (county === 'Other') { travelFeeStr = '$45.00 (Outside Gaston County)'; }
-            else if (county === 'Specialty') { travelFeeStr = 'Starting at $125.00 (Specialty visit)'; }
+            var travelFeeStr = MILEAGE_RATE + ' (Standard mobile visit)';
+            if (visitType === 'Specialty') { travelFeeStr = 'Starting at $125.00 (Specialty visit)'; }
 
             data.append('signing_address', address + ', ' + city + ', NC');
-            data.append('county_tier', county);
+            data.append('visit_type', visitType);
             data.append('estimated_travel_fee_due_in_advance', travelFeeStr);
             data.append('signing_in_nc', 'Yes');
         }
@@ -253,6 +252,7 @@ window.BOOKING = {
 (function () {
     var btn = document.getElementById('apptBtn');
     var msg = document.getElementById('apptMsg');
+    if (!btn || !msg) { return; }
     btn.addEventListener('click', function () {
         if (window.BOOKING && window.BOOKING.open) {
             window.location.hash = 'book';

@@ -97,26 +97,14 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Mobile Travel Fee (Gaston County)",
-          "description": "Flat convenience travel fee for mobile appointments in Gaston County, NC."
+          "name": "Mobile Travel Fee",
+          "description": "Standard mileage travel fee at the current IRS rate of $0.76 per roundtrip mile for mobile appointments within 50 miles of Mount Holly, NC."
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "25.00",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Extended Travel Fee (Outside Gaston County)",
-          "description": "Flat travel fee for mobile appointments outside Gaston County within 50 miles of Mount Holly, NC."
-        },
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "45.00",
-          "priceCurrency": "USD"
+          "price": "0.76",
+          "priceCurrency": "USD",
+          "unitText": "per roundtrip mile"
         }
       },
       {
@@ -287,7 +275,7 @@
         <div class="wrap">
             <p class="eyebrow">Pricing</p>
             <h2>Clear, Transparent Rates</h2>
-            <p class="section-sub">Simple pricing for in-office appointments in Mount Holly and travel fees for mobile visits throughout our NC service area.</p>
+            <p class="section-sub">Simple pricing for in-office appointments in Mount Holly and mileage-based travel fees for mobile visits throughout our NC service area.</p>
 
             <!-- Base Notarization Fee -->
             <div class="pricing-hero">
@@ -305,15 +293,9 @@
                 </div>
 
                 <div class="pricing-card">
-                    <h4>Mobile Travel / Convenience Fee (Gaston County)</h4>
-                    <div class="fee">$25 <span class="fee-sub">flat fee</span></div>
-                    <p>Flat convenience travel fee for mobile notary appointments where we travel to your home or office anywhere in Gaston County.</p>
-                </div>
-
-                <div class="pricing-card">
-                    <h4>Extended Travel Fee (Outside Gaston County)</h4>
-                    <div class="fee">$45 <span class="fee-sub">flat fee</span></div>
-                    <p>Flat travel fee for mobile locations outside Gaston County, anywhere within 50 miles of Mount Holly, NC.</p>
+                    <h4>Mobile Travel Fee</h4>
+                    <div class="fee">$0.76 <span class="fee-sub">/ mile (roundtrip)</span></div>
+                    <p>Standard mileage travel fee billed at the current IRS rate of $0.76 per roundtrip mile from Mount Holly anywhere within our 50-mile NC service area.</p>
                 </div>
 
                 <div class="pricing-card">
@@ -324,7 +306,7 @@
             </div>
 
             <div class="pricing-notice">
-                All travel and convenience fees are always <strong>confirmed with you in writing</strong> before dispatch.
+                All travel fees are calculated upfront and <strong>confirmed with you in writing</strong> before dispatch.
             </div>
 
             <p class="nc-note"><strong>North Carolina only.</strong> Signings must take place in North Carolina.</p>
@@ -338,7 +320,7 @@
                 </div>
                 <ul class="pay-list">
                     <li><strong>Notarization fee.</strong> The $10 per signature fee is due at the time of signing, for both in-office and mobile appointments.</li>
-                    <li><strong>Travel fee (mobile appointments).</strong> Convenience travel fees ($25 within Gaston County / $45 extended travel) are paid in advance to confirm your appointment.</li>
+                    <li><strong>Travel fee (mobile appointments).</strong> Roundtrip mileage travel fees ($0.76/mile) are calculated in advance and paid prior to dispatch to confirm your appointment.</li>
                     <li><strong>Payment details.</strong> Complete payment instructions are provided alongside your written confirmation.</li>
                 </ul>
             </div>
@@ -387,7 +369,7 @@
             <div class="faq">
                 <details>
                     <summary>How much does a notary cost in Mount Holly, NC?</summary>
-                    <p>In-office notarizations are a flat $10 per signature. Mobile appointments add a flat travel fee of $25 for Gaston County or $45 for extended travel within 50 miles in NC. Specialty hospital or jail visits start at $125.</p>
+                    <p>In-office notarizations are a flat $10 per signature. Mobile appointments add a travel fee calculated at the current IRS mileage rate of $0.76 per roundtrip mile within 50 miles in NC. Specialty hospital or jail visits start at $125.</p>
                 </details>
                 <details>
                     <summary>Do you travel to my home or office?</summary>
@@ -440,7 +422,7 @@
                     </label>
                     <label class="choice">
                         <input type="radio" name="service" value="Mobile (travel to client)">
-                        <div><strong>Mobile</strong><span>I come to you within 50 miles in NC. Flat travel fee applies.</span></div>
+                        <div><strong>Mobile</strong><span>I come to you within 50 miles in NC. $0.76/mile (roundtrip) travel fee applies.</span></div>
                     </label>
                 </div>
 
@@ -491,10 +473,9 @@
                             <input id="bCity" name="city" type="text" autocomplete="address-level2" maxlength="80">
                         </div>
                         <div class="field">
-                            <label for="bCounty">County</label>
-                            <select id="bCounty" name="county">
-                                <option value="Gaston">Gaston County ($25 flat travel)</option>
-                                <option value="Other">Outside Gaston County ($45 flat travel)</option>
+                            <label for="bVisitType">Visit Type</label>
+                            <select id="bVisitType" name="visit_type">
+                                <option value="Standard">Standard Mobile Visit ($0.76/mile roundtrip)</option>
                                 <option value="Specialty">Hospital / Medical / Jail (Starting at $125)</option>
                             </select>
                         </div>
@@ -617,7 +598,7 @@
     </div>
 </footer>
 
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 
 </body>
 </html>
