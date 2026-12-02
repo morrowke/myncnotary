@@ -309,6 +309,9 @@ h2 {
 .payment h3 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 4px; }
 .payment .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
 .pay-tags { justify-content: center; margin: 0 0 24px; }
+.pay-tags .area-chip { display: inline-flex; align-items: center; gap: 0.45rem; }
+.pay-icon { height: 1.15em; width: auto; display: inline-block; flex-shrink: 0; }
+.pay-icon--wide { height: 1.35em; }
 .pay-list { list-style: none; text-align: left; display: grid; gap: 12px; }
 .pay-list li { position: relative; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
 .pay-list li::before {
